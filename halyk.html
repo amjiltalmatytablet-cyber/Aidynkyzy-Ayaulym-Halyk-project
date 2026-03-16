@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halyk Super App | Біріктірілген Код</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        halyk: '#00a05b',
+                        halykDark: '#007a45',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+        body { font-family: 'Manrope', sans-serif; }
+        
+        /* Сәнді эффектілер */
+        .card-glass {
+            background: linear-gradient(135deg, #00a05b 0%, #007a45 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 160, 91, 0.4);
+        }
+        
+        input[type=range] { appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px; width: 20px;
+            border-radius: 50%;
+            background: #00a05b;
+            cursor: pointer;
+            margin-top: -8px;
+            border: 3px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-all duration-300">
+
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border-b-4 border-halyk">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-halyk rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg">H</div>
+                <h1 class="text-2xl font-black text-halyk tracking-tighter">HALYK</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="p-3 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            
+            <div class="card-glass p-8 rounded-[2.5rem] text-white relative overflow-hidden group min-h-[220px]">
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div class="flex justify-between items-start">
+                        <span class="font-extrabold italic text-xl uppercase">Halyk Bonus</span>
+                        <i class="fas fa-wifi text-xl opacity-40"></i>
+                    </div>
+                    <div class="text-2xl font-mono tracking-[0.2em] my-6">**** **** **** 7701</div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-[10px] uppercase opacity-60 font-bold mb-1">Сіздің балансыңыз</p>
+                            <p class="text-3xl font-black">2 480 000 ₸</p>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="h-10 opacity-80" alt="Mastercard">
+                    </div>
+                </div>
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition duration-700"></div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-[2.5rem] shadow-xl border dark:border-gray-700 flex flex-col justify-center">
+                <h3 class="font-black text-lg mb-6 flex items-center gap-3 text-halyk uppercase tracking-wider">
+                    <i class="fas fa-sync-alt animate-spin-slow"></i> Конвертер
+                </h3>
+                <div class="space-y-4">
+                    <div class="relative">
+                        <input type="number" id="kztInput" placeholder="Теңге (KZT)" class="w-full p-5 rounded-2xl bg-gray-50 dark:bg-gray-700 border-none focus:ring-2 focus:ring-halyk outline-none font-black text-lg">
+                        <span class="absolute right-6 top-1/2 -translate-y-1/2 font-bold text-gray-400">₸</span>
+                    </div>
+                    <div class="flex justify-center -my-2 relative z-10">
+                        <div class="w-10 h-10 bg-halyk text-white rounded-full flex items-center justify-center shadow-lg border-4 border-white dark:border-gray-800">
+                            <i class="fas fa-exchange-alt fa-rotate-90"></i>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="usdResult" readonly placeholder="Доллар (USD)" class="w-full p-5 rounded-2xl bg-gray-100 dark:bg-gray-900 border-none font-black text-halyk text-lg outline-none">
+                        <span class="absolute right-6 top-1/2 -translate-y-1/2 font-bold text-gray-400">$</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-[2.5rem] shadow-xl border dark:border-gray-700">
+                <h3 class="font-black text-lg mb-6 text-halyk uppercase tracking-wider">Сервистер</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="toast('Ұялы байланыс төлемі')" class="flex flex-col items-center gap-3 p-5 rounded-3xl hover:bg-halyk/10 transition group border-2 border-transparent hover:border-halyk/20">
+                        <i class="fas fa-mobile-alt text-2xl text-blue-500 group-hover:scale-125 transition"></i>
+                        <span class="text-[10px] font-black uppercase">Байланыс</span>
+                    </button>
+                    <button onclick="toast('Коммуналдық қызметтер')" class="flex flex-col items-center gap-3 p-5 rounded-3xl hover:bg-halyk/10 transition group border-2 border-transparent hover:border-halyk/20">
+                        <i class="fas fa-faucet text-2xl text-orange-500 group-hover:scale-125 transition"></i>
+                        <span class="text-[10px] font-black uppercase">Коммунал</span>
+                    </button>
+                    <button onclick="toast('Мемлекеттік төлемдер')" class="flex flex-col items-center gap-3 p-5 rounded-3xl hover:bg-halyk/10 transition group border-2 border-transparent hover:border-halyk/20">
+                        <i class="fas fa-balance-scale text-2xl text-halyk group-hover:scale-125 transition"></i>
+                        <span class="text-[10px] font-black uppercase">Мемлекет</span>
+                    </button>
+                    <button onclick="toast('Halyk QR іске қосылды')" class="flex flex-col items-center gap-3 p-5 rounded-3xl bg-halyk/5 border-2 border-dashed border-halyk/30 group">
+                        <i class="fas fa-qrcode text-2xl text-halyk animate-pulse"></i>
+                        <span class="text-[10px] font-black uppercase text-halyk">Halyk QR</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="bg-white dark:bg-gray-800 p-10 rounded-[3rem] shadow-xl border dark:border-gray-700 mb-16">
+            <h3 class="font-black text-2xl mb-8 flex items-center gap-3">
+                <i class="fas fa-piggy-bank text-halyk text-3xl"></i> Онлайн несие есептеу
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-10">
+                    <div>
+                        <div class="flex justify-between font-bold mb-4">
+                            <span class="text-gray-400 uppercase text-xs">Несие сомасы</span>
+                            <span id="amtValue" class="text-xl font-black text-halyk">1 000 000 ₸</span>
+                        </div>
+                        <input type="range" id="amtRange" min="100000" max="10000000" step="100000" value="1000000" class="w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-4">
+                            <span class="text-gray-400 uppercase text-xs">Мерзімі (ай)</span>
+                            <span id="trmValue" class="text-xl font-black text-halyk">12 ай</span>
+                        </div>
+                        <input type="range" id="trmRange" min="6" max="60" step="6" value="12" class="w-full">
+                    </div>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-900 p-10 rounded-[2.5rem] flex flex-col justify-center items-center text-center">
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ай сайынғы төлем</p>
+                    <div id="monthlyPayment" class="text-5xl font-black text-gray-900 dark:text-white mb-6">0 ₸</div>
+                    <button onclick="toast('Несиеге өтінім жіберілді')" class="w-full bg-halyk text-white py-5 rounded-2xl font-black shadow-xl shadow-halyk/30 hover:scale-[1.02] transition active:scale-95 uppercase tracking-widest">Өтінім беру</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+            <div>
+                <h2 class="text-3xl font-black">Қызметтер каталогы</h2>
+                <p class="text-gray-400 mt-1">Halyk экожүйесінің барлық мүмкіндіктері</p>
+            </div>
+            <div class="flex flex-wrap gap-4 w-full md:w-auto">
+                <div class="relative flex-1 md:w-64">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="searchInput" placeholder="Іздеу..." class="w-full pl-10 pr-4 py-3 rounded-xl border dark:bg-gray-800 dark:border-gray-700 outline-none focus:border-halyk transition">
+                </div>
+                <select id="categoryFilter" class="px-6 py-3 rounded-xl border dark:bg-gray-800 dark:border-gray-700 font-bold outline-none focus:border-halyk">
+                    <option value="all">Барлығы</option>
+                    <option value="Карталар">Карталар</option>
+                    <option value="Кредиттер">Кредиттер</option>
+                    <option value="Депозиттер">Депозиттер</option>
+                    <option value="Сақтандыру">Сақтандыру</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="modalContainer" class="bg-white dark:bg-gray-800 w-full max-w-lg rounded-[3rem] overflow-hidden relative shadow-2xl transition-all duration-300 transform scale-95 opacity-0">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-2xl text-gray-400 hover:text-halyk transition">&times;</button>
+            <div id="modalContent" class="p-10"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 transform translate-y-24 opacity-0 transition-all duration-500 z-[100] bg-gray-900 text-white px-10 py-5 rounded-full shadow-2xl flex items-center gap-4 border border-halyk/50">
+        <div class="w-3 h-3 rounded-full bg-halyk animate-ping"></div>
+        <span id="toastMsg" class="font-bold tracking-tight"></span>
+    </div>
+
+    <footer class="py-12 border-t dark:border-gray-800 text-center">
+        <p class="text-gray-400 text-sm font-medium">© 2026 Halyk Bank. Қазақстанның №1 банкі.</p>
+    </footer>
+
+    <script>
+        // 1. ДЕРЕКТЕР (30 нысан)
+        const halykProducts = [
+            { id: 1, name: "Halyk Bonus", category: "Карталар", price: 0, image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400", desc: "Әр төлемнен 5% бонус жинаңыз." },
+            { id: 2, name: "Автокредит", category: "Кредиттер", price: 7000000, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400", desc: "Жаңа көлікке 7 жылға дейін несие." },
+            { id: 3, name: "Универсал Депозит", category: "Депозиттер", price: 1000, image: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400", desc: "Ақшаңызды кез келген уақытта алыңыз." },
+            { id: 4, name: "Halyk Life", category: "Сақтандыру", price: 20000, image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400", desc: "Өміріңіз бен денсаулығыңызды қорғаңыз." },
+            { id: 5, name: "Halyk Black VIP", category: "Карталар", price: 10000, image: "https://images.unsplash.com/photo-1556742560-60a11707df73?w=400", desc: "Премиум деңгейдегі жеке қызмет." },
+            { id: 6, name: "Тез Несие", category: "Кредиттер", price: 500000, image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400", desc: "Кепілсіз, құжатсыз, онлайн 5 минутта." }
+        ];
+
+        // 30-ға дейін толтыру
+        const categories = ["Карталар", "Кредиттер", "Депозиттер", "Сақтандыру"];
+        for(let i=7; i<=30; i++) {
+            const cat = categories[i % categories.length];
+            halykProducts.push({
+                id: i,
+                name: `${cat} қызметі №${i}`,
+                category: cat,
+                price: Math.floor(Math.random() * 500000),
+                image: `https://picsum.photos/seed/halyk${i}/400/280`,
+                desc: `Halyk Bank-тен №${i} сандық инновациялық шешімі.`
+            });
+        }
+
+        // 2. РЕНДЕРИНГ
+        const grid = document.getElementById('productGrid');
+        function render(data) {
+            grid.innerHTML = data.map(p => `
+                <div onclick="openModal(${p.id})" class="group bg-white dark:bg-gray-800 rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 dark:border-gray-700">
+                    <div class="h-44 overflow-hidden relative">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute bottom-4 left-4 glass px-3 py-1 rounded-full text-[10px] font-black text-white uppercase tracking-widest bg-black/20 backdrop-blur-md">
+                            ${p.category}
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h4 class="font-extrabold text-lg mb-2 group-hover:text-halyk transition">${p.name}</h4>
+                        <p class="text-3xl font-black text-gray-900 dark:text-white">${p.price.toLocaleString()} ₸</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. ФИЛЬТР ЖӘНЕ ІЗДЕУ
+        const search = document.getElementById('searchInput');
+        const filter = document.getElementById('categoryFilter');
+        function handleFilter() {
+            const sVal = search.value.toLowerCase();
+            const fVal = filter.value;
+            const filtered = halykProducts.filter(p => p.name.toLowerCase().includes(sVal) && (fVal === 'all' || p.category === fVal));
+            render(filtered);
+        }
+        search.oninput = handleFilter;
+        filter.onchange = handleFilter;
+
+        // 4. КОНВЕРТЕР (Курс 1 USD = 450 KZT)
+        document.getElementById('kztInput').oninput = function() {
+            const val = this.value;
+            document.getElementById('usdResult').value = val ? (val / 450).toFixed(2) : "";
+        }
+
+        // 5. КАЛЬКУЛЯТОР
+        const amt = document.getElementById('amtRange');
+        const trm = document.getElementById('trmRange');
+        function calculate() {
+            const p = parseInt(amt.value);
+            const m = parseInt(trm.value);
+            const r = 0.17 / 12; // 17% жылдық
+            const pay = (p * r) / (1 - Math.pow(1 + r, -m));
+            
+            document.getElementById('amtValue').innerText = p.toLocaleString() + " ₸";
+            document.getElementById('trmValue').innerText = m + " ай";
+            document.getElementById('monthlyPayment').innerText = Math.round(pay).toLocaleString() + " ₸";
+        }
+        amt.oninput = calculate;
+        trm.oninput = calculate;
+
+        // 6. МОДАЛЬ ЖӘНЕ TOAST
+        const modal = document.getElementById('modal');
+        const modalContainer = document.getElementById('modalContainer');
+        function openModal(id) {
+            const p = halykProducts.find(x => x.id === id);
+            document.getElementById('modalContent').innerHTML = `
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-halyk/10 text-halyk rounded-[2rem] flex items-center justify-center text-4xl mx-auto mb-6 shadow-inner">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h2 class="text-3xl font-black mb-2">${p.name}</h2>
+                    <p class="text-halyk font-bold text-xs uppercase tracking-widest mb-6">${p.category}</p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">${p.desc}</p>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-[2rem] mb-8">
+                        <span class="text-[10px] uppercase font-bold text-gray-400 block mb-2">Шешім сомасы</span>
+                        <p class="text-4xl font-black text-halyk">${p.price.toLocaleString()} ₸</p>
+                    </div>
+                    <button onclick="closeModal(); toast('Өтінім сәтті қабылданды!')" class="w-full bg-halyk text-white py-5 rounded-2xl font-black shadow-2xl shadow-halyk/40 hover:scale-[1.02] transition">РАСТАУ</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            setTimeout(() => modalContainer.classList.remove('scale-95', 'opacity-0'), 10);
+        }
+
+        function closeModal() {
+            modalContainer.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            t.classList.replace('translate-y-24', 'translate-y-0');
+            t.classList.replace('opacity-0', 'opacity-100');
+            setTimeout(() => {
+                t.classList.replace('translate-y-0', 'translate-y-24');
+                t.classList.replace('opacity-100', 'opacity-0');
+            }, 3000);
+        }
+
+        // 7. THEME TOGGLE
+        document.getElementById('themeToggle').onclick = () => document.documentElement.classList.toggle('dark');
+
+        // Initial Start
+        calculate();
+        render(halykProducts);
+    </script>
+</body>
+</html>
